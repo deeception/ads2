@@ -1,0 +1,379 @@
+[
+  {
+    "test": "Health Check",
+    "success": true,
+    "details": "API is responding correctly",
+    "response_data": {
+      "message": "ADS - Analytics + Data + Stock API",
+      "version": "1.0.0"
+    },
+    "timestamp": "2025-08-06 12:39:14"
+  },
+  {
+    "test": "Add Stock (AAPL)",
+    "success": true,
+    "details": "Successfully added 10 shares of AAPL at $150.25",
+    "response_data": {
+      "id": "e2e03d3a-8017-4c45-86d7-45590adbe298",
+      "ticker": "AAPL",
+      "quantity": 10,
+      "buy_price": 150.25,
+      "company_name": "AAPL",
+      "current_price": 202.92,
+      "created_at": "2025-08-06T12:39:14.946247"
+    },
+    "timestamp": "2025-08-06 12:39:14"
+  },
+  {
+    "test": "Add Stock (GOOGL)",
+    "success": true,
+    "details": "Successfully added 5 shares of GOOGL at $2800.5",
+    "response_data": {
+      "id": "576175c4-1b47-4f52-ad42-599c63db843c",
+      "ticker": "GOOGL",
+      "quantity": 5,
+      "buy_price": 2800.5,
+      "company_name": "GOOGL",
+      "current_price": 194.67,
+      "created_at": "2025-08-06T12:39:15.049554"
+    },
+    "timestamp": "2025-08-06 12:39:15"
+  },
+  {
+    "test": "Add Stock (TSLA)",
+    "success": true,
+    "details": "Successfully added 8 shares of TSLA at $245.75",
+    "response_data": {
+      "id": "d94a567c-fbae-42ef-9ae2-9d7d11d9fc80",
+      "ticker": "TSLA",
+      "quantity": 8,
+      "buy_price": 245.75,
+      "company_name": "TSLA",
+      "current_price": 308.72,
+      "created_at": "2025-08-06T12:39:15.144823"
+    },
+    "timestamp": "2025-08-06 12:39:15"
+  },
+  {
+    "test": "Add Stock (MSFT)",
+    "success": true,
+    "details": "Successfully added 12 shares of MSFT at $380.0",
+    "response_data": {
+      "id": "db71fc5f-d075-4ec9-a1dc-a07a9f99ff13",
+      "ticker": "MSFT",
+      "quantity": 12,
+      "buy_price": 380.0,
+      "company_name": "MSFT",
+      "current_price": 527.75,
+      "created_at": "2025-08-06T12:39:15.278086"
+    },
+    "timestamp": "2025-08-06 12:39:15"
+  },
+  {
+    "test": "Get Portfolio",
+    "success": true,
+    "details": "Retrieved portfolio with 5 stocks, total value: $11805.31, gain/loss: $-10271.69",
+    "response_data": {
+      "stocks": [
+        {
+          "id": "986278c4-f4b0-4849-a4a8-6d7e85e6068b",
+          "ticker": "NETFLIC",
+          "quantity": 2,
+          "buy_price": 23.0,
+          "company_name": "NETFLIC",
+          "current_price": 0.0,
+          "created_at": "2025-08-06T12:32:19.762000"
+        },
+        {
+          "id": "e2e03d3a-8017-4c45-86d7-45590adbe298",
+          "ticker": "AAPL",
+          "quantity": 10,
+          "buy_price": 150.25,
+          "company_name": "AAPL",
+          "current_price": 202.92,
+          "created_at": "2025-08-06T12:39:14.946000"
+        },
+        {
+          "id": "576175c4-1b47-4f52-ad42-599c63db843c",
+          "ticker": "GOOGL",
+          "quantity": 5,
+          "buy_price": 2800.5,
+          "company_name": "GOOGL",
+          "current_price": 194.67,
+          "created_at": "2025-08-06T12:39:15.049000"
+        },
+        {
+          "id": "d94a567c-fbae-42ef-9ae2-9d7d11d9fc80",
+          "ticker": "TSLA",
+          "quantity": 8,
+          "buy_price": 245.75,
+          "company_name": "TSLA",
+          "current_price": 308.72,
+          "created_at": "2025-08-06T12:39:15.144000"
+        },
+        {
+          "id": "db71fc5f-d075-4ec9-a1dc-a07a9f99ff13",
+          "ticker": "MSFT",
+          "quantity": 12,
+          "buy_price": 380.0,
+          "company_name": "MSFT",
+          "current_price": 527.75,
+          "created_at": "2025-08-06T12:39:15.278000"
+        }
+      ],
+      "total_value": 11805.31,
+      "total_gain_loss": -10271.69,
+      "total_gain_loss_percentage": -46.526656701544596
+    },
+    "timestamp": "2025-08-06 12:39:15"
+  },
+  {
+    "test": "Stock Data (AAPL)",
+    "success": true,
+    "details": "Retrieved AAPL data: price=$202.92, change=-0.4300",
+    "response_data": {
+      "symbol": "AAPL",
+      "price": 202.92,
+      "change": "-0.4300",
+      "change_percent": "-0.2115%"
+    },
+    "timestamp": "2025-08-06 12:39:15"
+  },
+  {
+    "test": "Stock Data (GOOGL)",
+    "success": true,
+    "details": "Retrieved GOOGL data: price=$194.67, change=-0.3700",
+    "response_data": {
+      "symbol": "GOOGL",
+      "price": 194.67,
+      "change": "-0.3700",
+      "change_percent": "-0.1897%"
+    },
+    "timestamp": "2025-08-06 12:39:16"
+  },
+  {
+    "test": "Stock Data (TSLA)",
+    "success": true,
+    "details": "Retrieved TSLA data: price=$308.72, change=-0.5400",
+    "response_data": {
+      "symbol": "TSLA",
+      "price": 308.72,
+      "change": "-0.5400",
+      "change_percent": "-0.1746%"
+    },
+    "timestamp": "2025-08-06 12:39:16"
+  },
+  {
+    "test": "Stock Data (MSFT)",
+    "success": true,
+    "details": "Retrieved MSFT data: price=$527.75, change=-7.8900",
+    "response_data": {
+      "symbol": "MSFT",
+      "price": 527.75,
+      "change": "-7.8900",
+      "change_percent": "-1.4730%"
+    },
+    "timestamp": "2025-08-06 12:39:16"
+  },
+  {
+    "test": "Stock Data (NVDA)",
+    "success": true,
+    "details": "Retrieved NVDA data: price=$178.26, change=-1.7400",
+    "response_data": {
+      "symbol": "NVDA",
+      "price": 178.26,
+      "change": "-1.7400",
+      "change_percent": "-0.9667%"
+    },
+    "timestamp": "2025-08-06 12:39:16"
+  },
+  {
+    "test": "AI Portfolio Analysis",
+    "success": true,
+    "details": "Generated analysis: Risk=High, Diversification=Poor, 3 suggestions",
+    "response_data": {
+      "analysis": "Okay, here's an analysis of your investment portfolio based on the holdings you provided:\n\n**1. Overall Portfolio Analysis:**\n\n*   **Concentration:** The portfolio is heavily concentrated in a small number of technology stocks. This lack of diversification significantly increases risk.\n*   **Market Value:** Approximate total market value is $25,624.\n*   **Growth Focus:** The portfolio is strongly oriented towards growth stocks.\n\n**2. Sector Exposure Analysis:**\n\n*   **Predominant Sector:** Technology (AAPL, GOOGL, TSLA, MSFT) dominates the portfolio.\n*   **Missing Sectors:** Absence of exposure to sectors like:\n    *   Healthcare\n    *   Consumer Staples\n    *   Financials\n    *   Utilities\n    *   Real Estate\n\n**3. Improvement Suggestions:**\n\n1.  **Diversify into other sectors:** Allocate a portion of your investments to sectors beyond technology to reduce sector-specific risk. Consider ETFs that track broader market indices (like the S&P 500) or specific sectors you want to target.\n2.  **Consider adding bonds:** Introduce fixed-income assets (bonds) to reduce overall portfolio volatility and provide a more stable return.\n3.  **Rebalance Regularly:** Set a schedule (e.g., quarterly or annually) to rebalance your portfolio back to your target asset allocation. This helps maintain your desired risk level.\n\n**4. Risk Assessment:**\n\n*   **High:** Due to the extreme concentration in a few high-growth technology stocks, this portfolio carries high risk. These stocks are subject to higher volatility compared to broader market or value-oriented investments.\n\n**5. Diversification Score:**\n\n*   **Poor:** The portfolio's diversification is very poor due to its heavy reliance on a single sector and a small number of stocks.\n",
+      "suggestions": [
+        "**3. Improvement Suggestions:**",
+        "1.  **Diversify into other sectors:** Allocate a portion of your investments to sectors beyond technology to reduce sector-specific risk. Consider ETFs that track broader market indices (like the S&P 500) or specific sectors you want to target.",
+        "2.  **Consider adding bonds:** Introduce fixed-income assets (bonds) to reduce overall portfolio volatility and provide a more stable return."
+      ],
+      "risk_level": "High",
+      "diversification_score": "Poor"
+    },
+    "timestamp": "2025-08-06 12:39:19"
+  },
+  {
+    "test": "AI Stock Suggestions",
+    "success": true,
+    "details": "Generated 3 suggestions: **JNJ, **UNP, **PG",
+    "response_data": {
+      "suggestions": [
+        {
+          "ticker": "**JNJ",
+          "company_name": "** Johnson & Johnson",
+          "reason": "Healthcare is a defensive sector, meaning it tends to perform relatively well even during economic downturns. Johnson & Johnson is a well-established, diversified healthcare company with a strong dividend, providing stability and income.",
+          "sector": "Healthcare",
+          "price_range": "$150-$170"
+        },
+        {
+          "ticker": "**UNP",
+          "company_name": "** Union Pacific Corporation",
+          "reason": "Diversifying into the industrial sector can provide exposure to the broader economy. Union Pacific, a major railroad company, benefits from transportation of goods across various industries, offering a hedge against tech-specific risks and potential infrastructure growth.",
+          "sector": "Industrials",
+          "price_range": "$240-$260"
+        },
+        {
+          "ticker": "**PG",
+          "company_name": "** Procter & Gamble",
+          "reason": "As a consumer staples company, Procter & Gamble offers stability and consistent demand regardless of economic conditions. Its diverse portfolio of household and personal care products provides a steady revenue stream and dividend, further diversifying your portfolio beyond technology and cyclical sectors.",
+          "sector": "Consumer Staples",
+          "price_range": "$140-$160"
+        }
+      ]
+    },
+    "timestamp": "2025-08-06 12:39:22"
+  },
+  {
+    "test": "Financial News (General)",
+    "success": true,
+    "details": "Retrieved 5 news articles",
+    "response_data": {
+      "news": [
+        {
+          "title": "Uniti Group Inc. Reports Second Quarter 2025 Results",
+          "description": "Completes Previously Announced Merger with Windstream    Provides Consolidated 2025 Outlook for Combined Company    Net Loss of $10.7 Million for the......",
+          "url": "https://www.globenewswire.com/news-release/2025/08/05/3127325/35697/en/Uniti-Group-Inc-Reports-Second-Quarter-2025-Results.html",
+          "source": "GlobeNewswire",
+          "published_at": "2025-08-05T12:00:00Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "What\u2019s the best way for NRIs to invest in India?",
+          "description": "Looking to invest in stocks, mutual funds, or GIFT City funds? Here are the pros and cons of each route.",
+          "url": "https://www.livemint.com/money/personal-finance/nri-investment-in-india-how-to-invest-in-india-as-an-nri-nri-demat-account-nre-vs-nro-account-pis-vs-non-pis-account-11754378376611.html",
+          "source": "Livemint",
+          "published_at": "2025-08-05T11:51:54Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Greenland Resources Announces Private Placement Financing for Aggregate of $10 Million",
+          "description": "NOT FOR DISTRIBUTION TO U.S. NEWSWIRE SERVICES OR FOR RELEASE, PUBLICATION, DISTRIBUTION OR DISSEMINATION DIRECTLY, OR INDIRECTLY, IN WHOLE OR IN PART, IN OR INTO THE UNITED STATES TORONTO, Aug. 05, 2025 (GLOBE NEWSWIRE) \u2014 Greenland Resources Inc. (\u201cGreenland\u2026",
+          "url": "https://financialpost.com/globe-newswire/greenland-resources-announces-private-placement-financing-for-aggregate-of-10-million",
+          "source": "Financial Post",
+          "published_at": "2025-08-05T11:34:42Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Exclusive: $2.1B business travel startup Engine appoints a CFO",
+          "description": "Engine is backed by Telescope Partners, Blackstone, Elefund, and Permira.",
+          "url": "https://fortune.com/2025/08/05/exclusive-2-billion-business-travel-startup-engine-appoints-cfo/",
+          "source": "Fortune",
+          "published_at": "2025-08-05T11:30:08Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Nuvectis Pharma, Inc. Reports Second Quarter 2025 Financial Results and Business Highlights",
+          "description": "FORT LEE, N.J., Aug. 05, 2025 (GLOBE NEWSWIRE) -- Nuvectis Pharma, Inc. (NASDAQ: NVCT) (\"Nuvectis\" or the \"Company\"), a clinical-stage biopharmaceutical company focused on the development of innovative precision medicines for the treatment of serious conditio\u2026",
+          "url": "https://www.globenewswire.com/news-release/2025/08/05/3127240/0/en/Nuvectis-Pharma-Inc-Reports-Second-Quarter-2025-Financial-Results-and-Business-Highlights.html",
+          "source": "GlobeNewswire",
+          "published_at": "2025-08-05T11:30:00Z",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    "timestamp": "2025-08-06 12:39:22"
+  },
+  {
+    "test": "Financial News (AAPL)",
+    "success": true,
+    "details": "Retrieved 3 news articles",
+    "response_data": {
+      "news": [
+        {
+          "title": "AAPL CLASS ACTION: Apple Inc. Investors that Lost Money may have been Affected by Fraud \u2013 Contact BFA Law by August 19 Legal Deadline (NASDAQ:AAPL)",
+          "description": "Apple Inc. investors that lost money are notified to contact BFA Law before the August 19, 2025 securities fraud class action deadline.......",
+          "url": "https://www.globenewswire.com/news-release/2025/08/05/3127349/0/en/AAPL-CLASS-ACTION-Apple-Inc-Investors-that-Lost-Money-may-have-been-Affected-by-Fraud-Contact-BFA-Law-by-August-19-Legal-Deadline-NASDAQ-AAPL.html",
+          "source": "GlobeNewswire",
+          "published_at": "2025-08-05T12:19:00Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Apple (AAPL) Reiterated as Hold by Jefferies Amid iPhone 17 Price Hike Expectations",
+          "description": "Apple Inc. (NASDAQ:AAPL) is one of the AI Stocks Making Waves on Wall Street. On July 30, Jefferies analyst Edison Lee reiterated a Hold rating on the stock ...",
+          "url": "https://finance.yahoo.com/news/apple-aapl-reiterated-hold-jefferies-095553069.html",
+          "source": "Yahoo Entertainment",
+          "published_at": "2025-08-05T09:55:53Z",
+          "sentiment": "neutral"
+        },
+        {
+          "title": "Best Fitness Stocks Worth Watching \u2013 August 3rd",
+          "description": "Apple, lululemon athletica, PDD, Paychex, Garmin, Masco, and Best Buy are the seven Fitness stocks to watch today, according to MarketBeat\u2019s stock screener tool. Fitness stocks are shares of publicly traded companies that derive most of their revenue from the\u2026",
+          "url": "https://www.etfdailynews.com/2025/08/05/best-fitness-stocks-worth-watching-august-3rd/",
+          "source": "ETF Daily News",
+          "published_at": "2025-08-05T08:32:55Z",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    "timestamp": "2025-08-06 12:39:22"
+  },
+  {
+    "test": "Remove Stock (AAPL)",
+    "success": true,
+    "details": "Successfully removed stock e2e03d3a-8017-4c45-86d7-45590adbe298",
+    "response_data": {
+      "message": "Stock removed successfully"
+    },
+    "timestamp": "2025-08-06 12:39:22"
+  },
+  {
+    "test": "Remove Stock (GOOGL)",
+    "success": true,
+    "details": "Successfully removed stock 576175c4-1b47-4f52-ad42-599c63db843c",
+    "response_data": {
+      "message": "Stock removed successfully"
+    },
+    "timestamp": "2025-08-06 12:39:22"
+  },
+  {
+    "test": "Remove Stock (TSLA)",
+    "success": true,
+    "details": "Successfully removed stock d94a567c-fbae-42ef-9ae2-9d7d11d9fc80",
+    "response_data": {
+      "message": "Stock removed successfully"
+    },
+    "timestamp": "2025-08-06 12:39:22"
+  },
+  {
+    "test": "Remove Stock (MSFT)",
+    "success": true,
+    "details": "Successfully removed stock db71fc5f-d075-4ec9-a1dc-a07a9f99ff13",
+    "response_data": {
+      "message": "Stock removed successfully"
+    },
+    "timestamp": "2025-08-06 12:39:22"
+  },
+  {
+    "test": "Get Portfolio",
+    "success": true,
+    "details": "Retrieved portfolio with 1 stocks, total value: $0.00, gain/loss: $-46.00",
+    "response_data": {
+      "stocks": [
+        {
+          "id": "986278c4-f4b0-4849-a4a8-6d7e85e6068b",
+          "ticker": "NETFLIC",
+          "quantity": 2,
+          "buy_price": 23.0,
+          "company_name": "NETFLIC",
+          "current_price": 0.0,
+          "created_at": "2025-08-06T12:32:19.762000"
+        }
+      ],
+      "total_value": 0.0,
+      "total_gain_loss": -46.0,
+      "total_gain_loss_percentage": -100.0
+    },
+    "timestamp": "2025-08-06 12:39:22"
+  }
+]
