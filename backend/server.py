@@ -286,6 +286,46 @@ async def get_portfolio_analysis(request: AIAnalysisRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error generating analysis: {str(e)}")
 
+@api_router.get("/stock/search/{query}")
+async def search_stocks(query: str, limit: int = 10):
+    """Search for stocks by company name or ticker"""
+    try:
+        url = f"https://www.alphavantage.co/query?function=SYMBOL_SEARCH&keywords={query}&apikey={ALPHA_VANTAGE_API_KEY}"
+        
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url) as response:
+                data = await response.json()
+                
+                results = []
+                if "bestMatches" in data:
+                    for match in data["bestMatches"][:limit]:
+                        results.append({
+                            "ticker": match.get("1. symbol", ""),
+                            "name": match.get("2. name", ""),
+                            "type": match.get("3. type", ""),
+                            "region": match.get("4. region", ""),
+                            "currency": match.get("8. currency", "")
+                        })
+                else:
+                    # Fallback popular stocks if API limit reached
+                    popular_stocks = [
+                        {"ticker": "AAPL", "name": "Apple Inc", "type": "Equity", "region": "United States", "currency": "USD"},
+                        {"ticker": "GOOGL", "name": "Alphabet Inc", "type": "Equity", "region": "United States", "currency": "USD"},
+                        {"ticker": "MSFT", "name": "Microsoft Corporation", "type": "Equity", "region": "United States", "currency": "USD"},
+                        {"ticker": "TSLA", "name": "Tesla Inc", "type": "Equity", "region": "United States", "currency": "USD"},
+                        {"ticker": "NFLX", "name": "Netflix Inc", "type": "Equity", "region": "United States", "currency": "USD"},
+                        {"ticker": "AMZN", "name": "Amazon.com Inc", "type": "Equity", "region": "United States", "currency": "USD"},
+                        {"ticker": "NVDA", "name": "NVIDIA Corporation", "type": "Equity", "region": "United States", "currency": "USD"},
+                        {"ticker": "META", "name": "Meta Platforms Inc", "type": "Equity", "region": "United States", "currency": "USD"}
+                    ]
+                    results = [stock for stock in popular_stocks if query.lower() in stock["name"].lower() or query.lower() in stock["ticker"].lower()]
+                
+                return {"results": results}
+        
+    except Exception as e:
+        logging.error(f"Error searching stocks: {e}")
+        return {"results": []}
+
 @api_router.get("/stock/{ticker}")
 async def get_stock_info(ticker: str):
     """Get detailed information about a specific stock"""
@@ -294,6 +334,232 @@ async def get_stock_info(ticker: str):
         return stock_data
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error fetching stock info: {str(e)}")
+
+@api_router.get("/learning")
+async def get_learning_content():
+    """Get learning content and videos for stock education"""
+    try:
+        learning_topics = [
+            {
+                "id": "stocks-basics",
+                "title": "Stock Market Basics",
+                "description": "Learn the fundamentals of stock investing",
+                "videos": [
+                    {
+                        "title": "What are Stocks? - Stock Market Explained for Beginners",
+                        "youtube_id": "p7HKvqRI_Bo",
+                        "duration": "12:45"
+                    },
+                    {
+                        "title": "How to Read Stock Charts - Technical Analysis",
+                        "youtube_id": "3SJ2GA43luw", 
+                        "duration": "18:23"
+                    }
+                ]
+            },
+            {
+                "id": "portfolio-diversification",
+                "title": "Portfolio Diversification",
+                "description": "Understanding risk management through diversification",
+                "videos": [
+                    {
+                        "title": "Portfolio Diversification Explained",
+                        "youtube_id": "uSIBdeYEKjE",
+                        "duration": "15:30"
+                    },
+                    {
+                        "title": "Asset Allocation Strategies",
+                        "youtube_id": "MB2BQs78GkQ",
+                        "duration": "22:15"
+                    }
+                ]
+            },
+            {
+                "id": "fundamental-analysis",
+                "title": "Fundamental Analysis",
+                "description": "How to analyze company financials",
+                "videos": [
+                    {
+                        "title": "Fundamental Analysis - How to Research Stocks",
+                        "youtube_id": "7pwHz7YH9vo",
+                        "duration": "25:12"
+                    },
+                    {
+                        "title": "Reading Financial Statements",
+                        "youtube_id": "WEDIj9JBTC8",
+                        "duration": "19:45"
+                    }
+                ]
+            },
+            {
+                "id": "risk-management",
+                "title": "Risk Management",
+                "description": "Managing investment risk and volatility",
+                "videos": [
+                    {
+                        "title": "Risk Management in Investing",
+                        "youtube_id": "C9p0We3HMjg",
+                        "duration": "16:33"
+                    },
+                    {
+                        "title": "Stop Loss Orders Explained",
+                        "youtube_id": "dGjVEqy_8bU",
+                        "duration": "14:22"
+                    }
+                ]
+            }
+        ]
+        
+        return {"topics": learning_topics}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error fetching learning content: {str(e)}")
+
+@api_router.post("/learning/personalized")
+async def get_personalized_learning(request: AIAnalysisRequest):
+    """Get AI-powered personalized learning recommendations"""
+    try:
+        # Create chat instance for learning suggestions
+        chat = LlmChat(
+            api_key=GOOGLE_AI_API_KEY,
+            session_id=f"learning_suggestions_{uuid.uuid4()}",
+            system_message="You are a financial education expert who provides personalized learning recommendations based on portfolio analysis."
+        ).with_model("gemini", "gemini-2.0-flash")
+        
+        # Prepare portfolio summary
+        portfolio_tickers = [stock["ticker"] for stock in request.portfolio]
+        portfolio_summary = f"Portfolio contains: {', '.join(portfolio_tickers)}"
+        
+        prompt = f"""
+        Based on this investment portfolio: {portfolio_summary}
+        
+        Recommend 3 specific learning topics this investor should focus on to improve their investment strategy.
+        
+        For each recommendation, provide:
+        - Topic name
+        - Why it's relevant to their portfolio
+        - Key concepts to learn
+        
+        Format response as:
+        1. TOPIC: [Topic Name] - RELEVANCE: [Why relevant] - CONCEPTS: [Key concepts]
+        2. TOPIC: [Topic Name] - RELEVANCE: [Why relevant] - CONCEPTS: [Key concepts]
+        3. TOPIC: [Topic Name] - RELEVANCE: [Why relevant] - CONCEPTS: [Key concepts]
+        """
+        
+        user_message = UserMessage(text=prompt)
+        response = await chat.send_message(user_message)
+        
+        # Parse AI response
+        recommendations = []
+        lines = response.split('\n')
+        
+        for line in lines:
+            if 'TOPIC:' in line and 'RELEVANCE:' in line and 'CONCEPTS:' in line:
+                try:
+                    parts = line.split(' - ')
+                    topic = parts[0].split('TOPIC:')[1].strip()
+                    relevance = parts[1].split('RELEVANCE:')[1].strip()
+                    concepts = parts[2].split('CONCEPTS:')[1].strip()
+                    
+                    recommendations.append({
+                        "topic": topic,
+                        "relevance": relevance,
+                        "concepts": concepts
+                    })
+                except:
+                    continue
+        
+        # Fallback recommendations if parsing fails
+        if not recommendations:
+            recommendations = [
+                {
+                    "topic": "Portfolio Diversification",
+                    "relevance": "Your portfolio may benefit from better sector diversification",
+                    "concepts": "Asset allocation, correlation, risk reduction"
+                },
+                {
+                    "topic": "Fundamental Analysis",
+                    "relevance": "Learn to evaluate company financials for better stock selection",
+                    "concepts": "P/E ratios, revenue growth, debt analysis"
+                },
+                {
+                    "topic": "Risk Management",
+                    "relevance": "Understand how to manage portfolio risk effectively",
+                    "concepts": "Stop losses, position sizing, volatility"
+                }
+            ]
+        
+        return {"recommendations": recommendations[:3]}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error generating learning recommendations: {str(e)}")
+
+@api_router.post("/portfolio/summary")
+async def get_portfolio_summary(request: AIAnalysisRequest):
+    """Get AI-powered portfolio summary for dashboard"""
+    try:
+        # Create chat instance for portfolio summary
+        chat = LlmChat(
+            api_key=GOOGLE_AI_API_KEY,
+            session_id=f"portfolio_summary_{uuid.uuid4()}",
+            system_message="You are a portfolio manager providing concise, actionable portfolio summaries for dashboard display."
+        ).with_model("gemini", "gemini-2.0-flash")
+        
+        # Prepare portfolio data
+        portfolio_details = []
+        for stock in request.portfolio:
+            gain_loss = (stock.get("current_price", stock["buy_price"]) - stock["buy_price"]) * stock["quantity"]
+            percentage = (gain_loss / (stock["buy_price"] * stock["quantity"])) * 100 if stock["buy_price"] > 0 else 0
+            portfolio_details.append(f"{stock['ticker']}: {gain_loss:+.2f} ({percentage:+.1f}%)")
+        
+        prompt = f"""
+        Provide a brief portfolio summary (max 3 sentences) for this portfolio:
+        
+        {chr(10).join(portfolio_details)}
+        
+        Include:
+        1. Overall performance assessment
+        2. Top winner and biggest loser
+        3. One key recommendation
+        
+        Keep it concise and dashboard-friendly.
+        """
+        
+        user_message = UserMessage(text=prompt)
+        response = await chat.send_message(user_message)
+        
+        # Extract winners and losers
+        winners = []
+        losers = []
+        
+        for stock in request.portfolio:
+            gain_loss = (stock.get("current_price", stock["buy_price"]) - stock["buy_price"]) * stock["quantity"]
+            percentage = (gain_loss / (stock["buy_price"] * stock["quantity"])) * 100 if stock["buy_price"] > 0 else 0
+            
+            stock_performance = {
+                "ticker": stock["ticker"],
+                "gain_loss": gain_loss,
+                "percentage": percentage
+            }
+            
+            if gain_loss > 0:
+                winners.append(stock_performance)
+            elif gain_loss < 0:
+                losers.append(stock_performance)
+        
+        # Sort winners and losers
+        winners.sort(key=lambda x: x["percentage"], reverse=True)
+        losers.sort(key=lambda x: x["percentage"])
+        
+        return {
+            "summary": response,
+            "top_winners": winners[:3],
+            "top_losers": losers[:3],
+            "needs_attention": losers[:2]  # Stocks that need attention
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error generating portfolio summary: {str(e)}")
 
 @api_router.get("/news")
 async def get_financial_news(ticker: Optional[str] = None, limit: int = 5):
